@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: trakiflow-site
+    buildCommand: echo "static site"
+    staticPublishPath: .
