@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrakiFlow | Create. Connect. Earn.</title>
+<meta name="description" content="TrakiFlow is a short video app made for Africa. Create, connect and earn. Join our Telegram or WhatsApp community to get the Android app.">
+<meta name="theme-color" content="#07574d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TrakiFlow | Create. Connect. Earn.">
+<meta property="og:description" content="A short video app made for Africa. Join our community to get the Android app.">
+<meta property="og:image" content="https://trakiflow.onrender.com/og-image.png">
+<meta property="og:url" content="https://trakiflow.onrender.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Look: one rich green world. A fixed green gradient with slow glowing light, and tiles that tumble in on scroll. */
+:root{
+  color-scheme:dark;
+  --g0:#03312b; --g1:#06463e; --g2:#0a7a6d; --g3:#0FAF9F;
+  --mint:#aef9ee; --fg:#ffffff; --mute:rgba(255,255,255,.80); --line:rgba(255,255,255,.22);
+  --glass:rgba(255,255,255,.10); --ink:#03312b;
+  --display:'Sora','Segoe UI',system-ui,sans-serif; --body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--g1)}
+body{background:transparent;color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* living green background */
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(165deg,#0b9183 0%,#0a7a6d 28%,#06574d 62%,#032f29 100%);overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.bg i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:radial-gradient(circle,#3df2dc,transparent 65%);animation:f1 22s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:55vmax;height:55vmax;right:-22vmax;top:30vh;background:radial-gradient(circle,#19c4a8,transparent 65%);animation:f2 26s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:50vmax;height:50vmax;left:10vw;bottom:-26vmax;background:radial-gradient(circle,#7ff5e4,transparent 65%);opacity:.35;animation:f3 30s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(18vmax,12vmax) scale(1.2)}}
+@keyframes f2{to{transform:translate(-16vmax,-14vmax) scale(1.15)}}
+@keyframes f3{to{transform:translate(14vmax,-10vmax) scale(1.25)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px) 0 0/26px 26px;mask-image:radial-gradient(120% 90% at 50% 40%,#000 0,transparent 75%);-webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 0,transparent 75%)}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#fff,var(--mint));z-index:80}
+
+/* nav */
+nav{position:fixed;inset:14px 0 auto;z-index:50;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:22px;padding:9px 10px 9px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(3,49,43,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transform:translateY(-14px);animation:navin .8s 3.1s forwards}
+.nav-in .brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;text-decoration:none}
+.nav-in .brand img{width:26px;height:26px;border-radius:50%}
+.nav-in a.l{font-size:14px;color:var(--mute);text-decoration:none}
+.nav-in a.l:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:15px 30px;background:linear-gradient(180deg,#ffffff,#d6fff9);color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 12px 40px -10px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff inset,0 18px 50px -8px rgba(0,0,0,.5),0 0 40px rgba(174,249,238,.7)}
+.btn.sm{padding:9px 18px;font-size:13px}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:0 0 0 1px var(--line) inset}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn[aria-disabled=true]{opacity:.8}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 0 90px;overflow:hidden}
+.ring{position:absolute;left:50%;top:40%;width:min(1100px,140vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(3,49,43,.78) 0 52%,rgba(3,49,43,0) 53%),
+  radial-gradient(circle,rgba(255,255,255,0) 55%,rgba(255,255,255,.62) 60.5%,rgba(174,249,238,.35) 66%,rgba(174,249,238,0) 76%);
+  opacity:0;transform:scale(.6);animation:ringin 2.4s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.ringw{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.85}
+.hero-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.logo{width:clamp(96px,18vw,148px);border-radius:50%;opacity:0;transform:scale(.4);filter:blur(10px);animation:logoin 1.3s .35s cubic-bezier(.2,1.2,.3,1) forwards;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 80px 10px rgba(174,249,238,.7)}
+.word{display:flex;gap:.04em;margin-top:30px;font-family:var(--display);font-weight:700;font-size:clamp(46px,11vw,112px);letter-spacing:.02em;line-height:1;text-shadow:0 6px 40px rgba(0,0,0,.28)}
+.word span{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(8px);animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards}
+.word span.t{color:var(--mint)}
+.tag{margin-top:22px;font-size:clamp(15px,2.4vw,20px);letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:0;animation:rise .9s 2.4s forwards}
+.cta-row{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;opacity:0;animation:rise .9s 2.7s forwards}
+.badge{margin-top:22px;display:inline-block;padding:8px 18px;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--display);font-weight:600;font-size:13px;opacity:0;animation:rise .9s 3s forwards}
+.note{margin-top:14px;font-size:13px;color:var(--mute);opacity:0;animation:rise .9s 3s forwards}
+.scrollcue{position:absolute;bottom:26px;left:50%;translate:-50% 0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:0;animation:rise .9s 3.4s forwards}
+.scrollcue b{display:block;width:22px;height:36px;border:2px solid rgba(255,255,255,.7);border-radius:14px;position:relative}
+.scrollcue b::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+@keyframes ringin{to{opacity:1;transform:scale(1)}}
+@keyframes logoin{to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes letter{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes navin{to{opacity:1;transform:none}}
+
+/* sections */
+section{position:relative;padding:130px 0}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);font-weight:600}
+h2{font-size:clamp(30px,5vw,54px);margin-top:14px;text-shadow:0 4px 30px rgba(0,0,0,.2)}
+.lede{margin-top:18px;color:var(--mute);max-width:56ch}
+.center{text-align:center}.center .lede{margin-inline:auto}
+
+/* tiles: scroll-driven 3D entrance, travelling shine, pointer glow, pop ring */
+.tile{--sx:-40;--mx:50%;--my:50%;position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.06));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.35) inset;overflow:hidden;will-change:transform,opacity;transform-style:preserve-3d;min-width:0}
+.tile::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .3s}
+.tile:hover::before{opacity:1}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--sx)*1% - 18%),rgba(255,255,255,.30) calc(var(--sx)*1%),transparent calc(var(--sx)*1% + 18%))}
+.tile.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{box-shadow:0 0 0 0 rgba(174,249,238,.85),0 30px 60px -30px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 34px rgba(174,249,238,0),0 30px 60px -30px rgba(0,0,0,.45)}}
+.tile > *{position:relative;z-index:1}
+
+.three{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1100px}
+.card{padding:34px 28px 38px;border-radius:28px}
+.card h3{font-size:30px}
+.card p{margin-top:12px;color:var(--mute);font-size:16px}
+.card .k{display:inline-block;margin-bottom:34px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:#fff;border-radius:999px;padding:5px 12px;font-weight:600}
+
+.globe-wrap{position:relative;width:min(640px,100%);aspect-ratio:1;margin:30px auto 0;will-change:transform}
+#globe{width:100%;height:100%;display:block}
+.stat{position:absolute;display:flex;align-items:center;gap:12px;font-family:var(--display)}
+.stat b{font-size:clamp(28px,5vw,46px);font-weight:600}
+.stat small{display:block;font-family:var(--body);font-size:13px;color:var(--mute);max-width:16ch;line-height:1.3}
+.stat i{display:block;width:60px;height:1px;background:#fff}
+.s1{left:0;top:6%}.s2{right:0;bottom:6%;flex-direction:row-reverse;text-align:right}
+
+.steps{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1100px}
+.step{padding:28px;border-radius:24px}
+.step .n{font-family:var(--display);font-size:13px;color:var(--mint);letter-spacing:.2em}
+.step h3{font-size:21px;margin-top:10px}
+.step p{margin-top:8px;color:var(--mute);font-size:15px}
+.dl{margin-top:54px;display:flex;flex-direction:column;align-items:center;gap:14px}
+
+.cd-lab{margin-top:40px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);font-weight:600}
+.cd{margin:16px auto 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;perspective:900px}
+.cd div{min-width:84px;padding:16px 12px;border-radius:18px;text-align:center}
+.cd b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(28px,6vw,40px);font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+.cd small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cd-note{margin-top:14px;font-size:14px;color:var(--mute)}
+.links{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:left;perspective:1100px}
+.lk{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:22px;text-decoration:none}
+.lk .n{font-family:var(--display);font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:12px}
+.lk .n::after{content:"\2197";color:var(--mint)}
+.lk span.d{color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.lk.main{grid-column:1/-1;background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.10));border-color:rgba(255,255,255,.5)}
+
+.faq{margin-top:50px;max-width:760px;margin-inline:auto;text-align:left;perspective:1100px}
+details.tile{border-radius:18px;padding:0 22px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-family:var(--display);font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mint);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 20px;color:var(--mute);font-size:16px}
+
+.final{background:radial-gradient(70% 90% at 50% 100%,rgba(174,249,238,.35),transparent 75%)}
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--mute);font-size:14px;background:rgba(3,49,43,.35)}
+.foot{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+.foot .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--display);font-weight:700;font-size:18px}
+.foot .brand img{width:30px;border-radius:50%}
+.foot p{margin-top:8px;max-width:34ch}
+.foot .c{min-width:0;overflow-wrap:anywhere}
+.foot .c b{color:#fff;font-weight:600;display:block;margin-bottom:6px}
+.foot .c a{color:var(--mute);text-decoration:none;display:block}
+.foot .c a:hover{color:#fff}
+.legal{margin-top:34px;font-size:13px}
+
+/* heading reveal */
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.on{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}
+
+@media (max-width:820px){
+  .three,.steps,.links{grid-template-columns:1fr}
+  .lk.main{grid-column:auto}
+  .cd{flex-wrap:nowrap;gap:8px}
+  .cd div{min-width:0;flex:1;padding:14px 4px}
+  .cd small{font-size:10px;letter-spacing:.08em}
+  .nav-in a.l{display:none}
+  section{padding:90px 0}
+  .stat{position:static;margin-top:14px;justify-content:center}
+  .s2{flex-direction:row}
+  .stat i{display:none}
+  .stat>div{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .bg i{animation:none}
+  .tile{opacity:1!important;transform:none!important}
+  .tile::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+
+<nav><div class="nav-in">
+  <a class="brand" href="#top"><img src="logo.png" alt="">TrakiFlow</a>
+  <a class="l" href="#what">What it does</a>
+  <a class="l" href="#africa">Made for Africa</a>
+  <a class="l" href="#community">Community</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="btn sm" href="#install">Get the app</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="ringw" data-par="0.12"><div class="ring"></div></div>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="hero-in wrap">
+    <img class="logo" src="logo.png" alt="TrakiFlow logo" width="148" height="148">
+    <h1 class="word" aria-label="TrakiFlow" id="word"></h1>
+    <p class="tag">Create. Connect. Earn.</p>
+    <div class="cta-row">
+      <a class="btn" href="#install">Join to get the app</a>
+      <a class="btn ghost" href="#what">See what it does</a>
+    </div>
+    <span class="badge">Made for Africa</span>
+    <p class="note">Free to try. Android only for now. Join our community to get the app.</p>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><b></b>Swipe up</div>
+</header>
+
+<section id="what">
+  <div class="wrap center">
+    <p class="eyebrow rv">What TrakiFlow is</p>
+    <h2 class="rv d1">Your voice. Your people. Your flow.</h2>
+    <p class="lede rv d2">A short video app built for African creators. Post what you make, grow your connections, and turn attention into something real.</p>
+    <div class="three">
+      <article class="card tile"><span class="k">Create</span><h3>Share your video</h3><p>Upload your clips, add a caption and a hashtag, and your video lands in the feed for everybody to see.</p></article>
+      <article class="card tile"><span class="k">Connect</span><h3>Meet your people</h3><p>Like, comment, favourite and share. Find creators on Search and build your Connections.</p></article>
+      <article class="card tile"><span class="k">Earn</span><h3>Grow toward income</h3><p>Creator earnings are on the road map. Build your audience now so you are ready when they open.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="globe-sec" id="africa">
+  <div class="wrap center">
+    <p class="eyebrow rv">Made for Africa</p>
+    <h2 class="rv d1">Built here. Built for here.</h2>
+    <p class="lede rv d2">TrakiFlow starts from Africa: our stories, our music, our language and our hustle.</p>
+    <div class="globe-wrap" data-par="-0.06">
+      <canvas id="globe" width="900" height="900" aria-label="A rotating dotted globe with Africa highlighted" role="img"></canvas>
+      <div class="stat s1"><div><b>54</b><small>countries in Africa</small></div><i></i></div>
+      <div class="stat s2"><div><b>Free</b><small>to download and to post</small></div><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap center">
+    <p class="eyebrow rv">Get TrakiFlow</p>
+    <h2 class="rv d1">Get the app through our community</h2>
+    <p class="lede rv d2">To get the Android app, join our Telegram waitlist community or our WhatsApp channel. We share the app there.</p>
+    <div class="steps">
+      <div class="step tile"><span class="n">STEP 1</span><h3>Join us</h3><p>Join the Telegram waitlist community or the WhatsApp channel. Either one works.</p></div>
+      <div class="step tile"><span class="n">STEP 2</span><h3>Get the app</h3><p>We share the app download in the community. Download it from there.</p></div>
+      <div class="step tile"><span class="n">STEP 3</span><h3>Sign up and post</h3><p>If your phone asks, allow installs from your browser. Then open TrakiFlow, sign up and share your first video.</p></div>
+    </div>
+    <div class="dl rv">
+      <div class="cta-row" style="opacity:1;animation:none">
+        <a class="btn" href="https://t.me/+hVAnC65GqLM2MThk" target="_blank" rel="noopener">Join Telegram waitlist</a>
+        <a class="btn ghost" href="https://whatsapp.com/channel/0029VbE1eULId7nHqvtoL43G" target="_blank" rel="noopener">Join WhatsApp channel</a>
+      </div>
+      <span class="note" style="opacity:1;animation:none">Android only for now. iPhone is not available yet.</span>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap center">
+    <p class="eyebrow rv">Community</p>
+    <h2 class="rv d1">Join the TrakiFlow family</h2>
+    <p class="lede rv d2">Get updates first, meet other creators and talk to the team.</p>
+    <p class="cd-lab rv">Waitlist closes in</p>
+    <div class="cd" id="cd" aria-live="off">
+      <div class="tile"><b id="cd-d">--</b><small>Days</small></div>
+      <div class="tile"><b id="cd-h">--</b><small>Hours</small></div>
+      <div class="tile"><b id="cd-m">--</b><small>Minutes</small></div>
+      <div class="tile"><b id="cd-s">--</b><small>Seconds</small></div>
+    </div>
+    <p class="cd-note rv" id="cd-note">Waitlist closes 27 February 2027. TrakiFlow launches in January 2027.</p>
+    <div class="links">
+      <a class="lk main tile" href="https://t.me/+hVAnC65GqLM2MThk" target="_blank" rel="noopener"><span class="n">Telegram waitlist community</span><span class="d">Join the waitlist and be among the first to hear what is next.</span></a>
+      <a class="lk tile" href="https://whatsapp.com/channel/0029VbE1eULId7nHqvtoL43G" target="_blank" rel="noopener"><span class="n">WhatsApp channel</span><span class="d">News and updates from TrakiFlow.</span></a>
+      <a class="lk tile" href="https://wa.me/2349067328644" target="_blank" rel="noopener"><span class="n">Chat with us on WhatsApp</span><span class="d">09067328644</span></a>
+      <a class="lk tile" href="https://www.tiktok.com/@trakifloww" target="_blank" rel="noopener"><span class="n">TikTok</span><span class="d">@trakifloww</span></a>
+      <a class="lk tile" href="https://www.instagram.com/trakiflow_" target="_blank" rel="noopener"><span class="n">Instagram</span><span class="d">@trakiflow_</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap center">
+    <p class="eyebrow rv">Questions</p>
+    <h2 class="rv d1">Frequently asked</h2>
+    <div class="faq">
+      <details class="tile"><summary>How do I get the app?</summary><p>Join our Telegram waitlist community or our WhatsApp channel. We share the Android app there.</p></details>
+      <details class="tile"><summary>Is TrakiFlow free?</summary><p>Yes. You can download it, make an account and post for free.</p></details>
+      <details class="tile"><summary>Why does my phone warn me about the install?</summary><p>This is a test build shared outside the Play Store, so Android asks you to confirm. Allow installs from your browser, then tap Install.</p></details>
+      <details class="tile"><summary>Is there an iPhone version?</summary><p>Not yet. For now TrakiFlow is for Android phones.</p></details>
+      <details class="tile"><summary>Can I delete my account?</summary><p>Yes. You can delete your account from inside the app. Your videos and photo are removed with it.</p></details>
+      <details class="tile"><summary>Who makes TrakiFlow?</summary><p>TrakiFlow is built by Remikel Technology, a young African tech company.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap center">
+    <h2 class="rv">Ready to flow?</h2>
+    <p class="lede rv d1">Create. Connect. Earn.</p>
+    <div class="cta-row rv d2" style="opacity:1;animation:none"><a class="btn" href="#install">Join to get the app</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><div class="brand"><img src="logo.png" alt="">TrakiFlow</div><p>Create. Connect. Earn. Made for Africa.</p></div>
+    <div class="c"><b>Contact</b>trakiflow@gmail.com<br><a href="https://wa.me/2349067328644" target="_blank" rel="noopener">WhatsApp 09067328644</a></div>
+    <div class="c"><b>Follow</b><a href="https://t.me/+hVAnC65GqLM2MThk" target="_blank" rel="noopener">Telegram</a><a href="https://whatsapp.com/channel/0029VbE1eULId7nHqvtoL43G" target="_blank" rel="noopener">WhatsApp channel</a><a href="https://www.tiktok.com/@trakifloww" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/trakiflow_" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="c"><b>Company</b>Remikel Technology</div>
+  </div>
+  <div class="wrap legal">&copy; 2026 Remikel Technology. All rights reserved.</div>
+</footer>
+
+<script>
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // wordmark letters
+  const word = document.getElementById('word');
+  'TrakiFlow'.split('').forEach((ch, i) => {
+    const s = document.createElement('span');
+    s.textContent = ch;
+    if (i >= 5) s.classList.add('t');
+    s.style.animationDelay = (1.35 + i * 0.09) + 's';
+    word.appendChild(s);
+  });
+
+  // heading reveal
+  const rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add('on'));
+
+  // stars
+  const sc = document.getElementById('stars'), sx = sc.getContext('2d');
+  let stars = [];
+  function sizeStars() {
+    const r = sc.getBoundingClientRect(); sc.width = r.width; sc.height = r.height;
+    stars = Array.from({ length: Math.round(r.width * r.height / 8000) }, () => [Math.random() * r.width, Math.random() * r.height, Math.random() * 1.5 + .4, Math.random() * 6.28]);
+  }
+  function drawStars(t) {
+    sx.clearRect(0, 0, sc.width, sc.height);
+    for (const [x, y, r, p] of stars) { sx.globalAlpha = .25 + .6 * (.5 + .5 * Math.sin(t / 900 + p)); sx.fillStyle = '#fff'; sx.beginPath(); sx.arc(x, y, r, 0, 6.283); sx.fill(); }
+  }
+  sizeStars(); addEventListener('resize', sizeStars);
+
+  // countdown to 27 February 2027 (Lagos time)
+  const target = new Date('2027-02-27T00:00:00+01:00').getTime();
+  const q = id => document.getElementById(id);
+  function tick() {
+    const ms = target - Date.now();
+    if (ms <= 0) { ['cd-d','cd-h','cd-m','cd-s'].forEach(i => q(i).textContent = '0'); q('cd-note').textContent = 'The waitlist has closed. Join the community for the latest news.'; return false; }
+    const s = Math.floor(ms / 1000);
+    q('cd-d').textContent = Math.floor(s / 86400);
+    q('cd-h').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+    q('cd-m').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+    q('cd-s').textContent = String(s % 60).padStart(2, '0');
+    return true;
+  }
+  if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
+
+  // globe
+  const MASK = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000000000001111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111100000011111111111111111111111111000000000000000000000000000000000000000000000000000000000111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111110000000000000000000000000000000000000011111000000000001111111111110000000000000000000000000000000000000000000000000000000000000000000001110000000011111110000000011111111111111111110000000000000000000000000000000000001111100000001111111111111111111111111000000000000000000000000000000000000001110000000000000000011111111000000011111111100000001111111111111111100000000000000000000000100000000000001110000011111111111111111111111111111111111111111110000000000000000000001111111111111111111111010000001100000000001111111000000111111111111110000000000000000000001111111111000000000001111111111111111111111111111111111111111111111111111111111111111000111111111111111111111111111111111111111000000011111110000111111111110000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111100111111111111111111111111111111111111111100000111111110000011111110000000111110000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000001111111111111111111111111111111111111000000000011100000001111000000000000000000000000111111101111111111111111111111111111111111111111111111111111111111111111111111111111110000000001111111111111111111111111111111111110000000111110000000000111000000000000000000000001111111001111111111111111111111111111111111111111111111111111111111111111111111111111000000000000111110000000111111111111111111111100000000111111100000000000000000000000000000000000101111000111111111111111111111111111111111111111111111111111111111111100000011100000000000000000111000000000001111111111111111111110000000111111110000000000000000000000000000110000010110001111111111111111111111111111111111111111111111111111111111100000000111100000000000000001000000000000000111111111111111111111111100111111111000000000000000000000000001111000010000111111111111111111111111111111111111111111111111111111111111000000000111000000000000000000000000000000000011111111111111111111111111111111111110000000000000000000000011011101111111111111111111111111111111111111111111111111111111111111111111101000000110000000000000000000000000000000000001111111111111111111111111111111111110000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000111111111111111111111111111111100000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000011111111111111111111111111111110000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000011111111111111111111111111111110000000000000000000000000000001111111111111111000111111001111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000011111111111111111111111111100000000000000000000000000000011111110001101111110000001111001111111111111111111111111111111111111111100011000000000000000000000000000000000000000000000011111111111111111111111111000000000000000000000000000000011111100000011011111111111111100111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000011111111111111111111111110000000000000000000000000000000011111000000001011011111111111100111111111111111111111111111111111011100000010000000000000000000000000000000000000000000000001111111111111111111111100000000000000000000000000000000001110003330010001001111111111111111111111111111111111111111111111100110001110000000000000000000000000000000000000000000000001111111111111111111111100000000000000000000000000000000000333333330000000000000111111111111111111111111111111111111111111100110111100000000000000000000000000000000000000000000000000011111111111111111111000000000000000000000000000000000003333333333300000000001111111111111111111111111111111111111111111100001000000000000000000000000000000000000000000000000000000001111111111111111110000000000000000000000000000000000033333333333333333333301111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000001011111111100000110000000000000000000000000000000000333333333333333333333331111111011111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000101111110000000010000000000000000000000000000000003333333333333333333333330111111101111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000111110000000000000000000000000000000000000000033333333333333333333333333011111110100011111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000011110000000100000000000000000000000000000000033333333333333333333333333011111111111000011111111111111111111111100100000000000000000000000000000000000000000000000000000000000000000011111000100001100000000000000000000000000000333333333333333333333333333301111111110000001111111110011111111010000000000000000000000000000000000000000000000000000000000000000000000001111001100000001100000000000000000000000000033333333333333333333333333301111111110000000111111000001111111000000000000000000000000000000000000000000000000000000000000000000000000000011111100000000000000000000000000000000000033333333333333333333333333330111111100000000111110000001111111000000100000000000000000000000000000000000000000000000000000000000000000000000001111000000000000000000000000000000000333333333333333333333333333330111100000000000011100000000011111000000100000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000333333333333333333333333333333110000000000000011100000000011111100000000000000000000000000000000000000000000000000000000000000000000000000000000001000001100000000000000000000000000033333333333333333333333333333303330000000000001100000000010111000000000000000000000000000000000000000000000000000000000000000000000000000000000000111011111111000000000000000000000003333333333333333333333333333333300000000000001000000000010000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000111111111100000000000000000000000333333333333333333333333333333300000000000000010000000001000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111100000000000000000000033333000333333333333333333333000000000000000000000000001100000110000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111110000000000000000000000000000003333333333333333333000000000000000000000000110100001110000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111110000000000000000000000000000003333333333333333330000000000000000000000000011000011110010000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111000000000000000000000000000003333333333333333000000000000000000000000000001100011110100000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111100000000000000000000000003333333333333330000000000000000000000000000000110011110100000111110000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111000000000000000000000000333333333333330000000000000000000000000000000010000000000000011111100000000000000000000000000000000000000000000000000000000000000000001111111111111111111111100000000000000000000000333333333333330000000000000000000000000000000001111000000000001111110000000000000000000000000000000000000000000000000000000000000000000111111111111111111111100000000000000000000000333333333333330000000000000000000000000000000000000000000000000011111000000000000000000000000000000000000000000000000000000000000000000111111111111111111111000000000000000000000000333333333333330000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111110000000000000000000000000333333333333330000300000000000000000000000000000000000000001110001000000000000000000000000000000000000000000000000000000000000000000000011111111111111111110000000000000000000000000333333333333330003300000000000000000000000000000000000000111111011100000000000000000000000000000000000000000000000000000000000000000000000111111111111111110000000000000000000000000333333333333300033300000000000000000000000000000000000011111111111100000000000000000000000000000000000000000000000000000000000000000000000011111111111111100000000000000000000000000333333333333000033300000000000000000000000000000000000111111111111100000000000000000000000000000000000000000000000000000000000000000000000011111111111111100000000000000000000000000033333333333000033000000000000000000000000000000000011111111111111111000000000000000000000000000000000000000000000000000000000000000000000011111111111111000000000000000000000000000033333333333000033000000000000000000000000000000000111111111111111111100000000000000000000000000000000000000000000000000000000000000000000011111111111000000000000000000000000000000033333333330000030000000000000000000000000000000000111111111111111111100000000000000000000000000000000000000000000000000000000000000000000011111111111000000000000000000000000000000003333333330000000000000000000000000000000000000000111111111111111111110000000000000000000000000000000000000000000000000000000000000000000111111111111000000000000000000000000000000003333333300000000000000000000000000000000000000000111111111111111111110000000000000000000000000000000000000000000000000000000000000000000111111111110000000000000000000000000000000000333333000000000000000000000000000000000000000000111111111111111111100000000000000000000000000000000000000000000000000000000000000000000111111111100000000000000000000000000000000000333330000000000000000000000000000000000000000000111111000011111111100000000000000000000000000000000000000000000000000000000000000000000111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000111111000000000000000000000000000000000000000000000000000000000000000000001111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111000000000000100000000000000000000000000000000000000000000000000000001111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000110000000000000000000000000000000000000000000000000000001111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000001000000000000000000000000000000000000000000000000000000001111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000010000000000000000000000000000000000000000000000000000000001111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001100000000000000000000000000000000000000000000000000000000011111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111";
+  const MW = 180, MH = 90, N = 7000;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const lat = Math.asin(1 - 2 * (i + .5) / N);
+    let lon = ((i + .5) * Math.PI * (3 - Math.sqrt(5))) % (2 * Math.PI);
+    if (lon > Math.PI) lon -= 2 * Math.PI;
+    const py = Math.min(MH - 1, Math.max(0, Math.floor((90 - lat * 180 / Math.PI) / 180 * MH)));
+    const px = Math.min(MW - 1, Math.max(0, Math.floor((lon * 180 / Math.PI + 180) / 360 * MW)));
+    const m = MASK.charCodeAt(py * MW + px) - 48; // 0 sea, 1 land, 3 Africa
+    pts.push([Math.cos(lat), Math.sin(lat), lon, m]);
+  }
+  const gc = document.getElementById('globe'), gx = gc.getContext('2d');
+  function globe(t) {
+    const W = gc.width, R = W * .41, C = W / 2;
+    gx.clearRect(0, 0, W, W);
+    const g = gx.createRadialGradient(C, C, R * .9, C, C, R * 1.28);
+    g.addColorStop(0, 'rgba(174,249,238,.65)'); g.addColorStop(1, 'rgba(174,249,238,0)');
+    gx.fillStyle = g; gx.beginPath(); gx.arc(C, C, R * 1.28, 0, 6.283); gx.fill();
+    gx.fillStyle = '#04403a'; gx.beginPath(); gx.arc(C, C, R, 0, 6.283); gx.fill();
+    gx.strokeStyle = 'rgba(255,255,255,.45)'; gx.lineWidth = 2; gx.stroke();
+    const lam0 = (20 + (reduce ? 0 : 38 * Math.sin(t / 2600))) * Math.PI / 180, phi0 = 12 * Math.PI / 180;
+    const cp = Math.cos(phi0), sp = Math.sin(phi0);
+    const vis = [];
+    for (const [cl, sl, lon, m] of pts) {
+      const d = lon - lam0, cd = Math.cos(d), sd = Math.sin(d);
+      const z = sp * sl + cp * cl * cd;
+      if (z <= .02) continue;
+      vis.push([C + R * cl * sd, C - R * (cp * sl - sp * cl * cd), z, m]);
+    }
+    vis.sort((a, b) => a[2] - b[2]);
+    for (const [x, y, z, m] of vis) {
+      const b = .3 + .7 * Math.pow(z, .8), r = (m ? 2.6 : 1.4) * (.5 + .5 * z) * (W / 900) * 1.35;
+      if (m === 3) gx.fillStyle = `rgba(255,255,255,${.7 + .3 * z})`;
+      else if (m === 1) gx.fillStyle = `rgba(150,245,228,${b * .8})`;
+      else gx.fillStyle = `rgba(255,255,255,${b * .16})`;
+      gx.beginPath(); gx.arc(x, y, r, 0, 6.283); gx.fill();
+    }
+  }
+  let gOn = true;
+  new IntersectionObserver(es => { gOn = es[0].isIntersecting; }, { threshold: 0 }).observe(gc);
+  function loop(t) { drawStars(t); if (gOn) globe(t); if (!reduce) requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+  if (reduce) { drawStars(0); globe(0); }
+
+  // ---- scroll-driven tiles ----
+  const tiles = [...document.querySelectorAll('.tile')];
+  const pars = [...document.querySelectorAll('[data-par]')];
+  const prog = document.getElementById('prog');
+  const small = () => innerWidth < 820;
+  // stagger inside a row so tiles arrive one after another
+  tiles.forEach(t => {
+    const sib = [...t.parentElement.children].filter(c => c.classList.contains('tile'));
+    t._i = sib.indexOf(t); t._n = sib.length;
+  });
+  function frame() {
+    const vh = innerHeight, sm = small();
+    for (const t of tiles) {
+      const r = t.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 400) continue;
+      let p = clamp((vh * .98 - r.top - t._i * 26) / (vh * (sm ? .38 : .5)), 0, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      const side = t._n > 1 ? (t._i / (t._n - 1) - .5) * 2 : 0;           // -1 left .. 1 right
+      const ty = (1 - e) * (sm ? 70 : 110);
+      const rx = (1 - e) * (sm ? 28 : 42);
+      const ry = (1 - e) * side * -22;
+      const rz = (1 - e) * side * 5;
+      const out = clamp(r.bottom / (vh * .2), 0, 1);                        // leaving through the top
+      const sc = (.86 + .14 * e) * (.96 + .04 * out);
+      t.style.transform = `perspective(1000px) translate3d(0,${ty}px,0) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+      t.style.opacity = String(clamp(e * (.25 + .75 * out), 0, 1));
+      t.style.setProperty('--sx', String(Math.round(130 - (r.top / vh) * 150)));
+      if (e > .98 && !t._pop) { t._pop = 1; t.classList.add('pop'); }
+    }
+    for (const el of pars) {
+      const r = el.getBoundingClientRect();
+      const c = (r.top + r.height / 2 - vh / 2) / vh;
+      el.style.transform = `translate3d(0,${(-c * vh * parseFloat(el.dataset.par)).toFixed(1)}px,0)`;
+    }
+    const max = document.documentElement.scrollHeight - vh;
+    prog.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`;
+  }
+  if (!reduce) {
+    let tk = false;
+    const req = () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; frame(); }); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+    frame(); setTimeout(frame, 400);
+    // pointer glow on tiles
+    tiles.forEach(t => t.addEventListener('pointermove', e => {
+      const b = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (e.clientX - b.left) + 'px'); t.style.setProperty('--my', (e.clientY - b.top) + 'px');
+    }));
+  }
+})();
+</script>
+</body>
+</html>
